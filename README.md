@@ -50,7 +50,7 @@ Tests will fail if test coverage goes below 100%.
 
 `safe` remains a convenience boolean; `reason` explains the result. Callers
 should use `verdict` to decide whether to reject an upload. A scan exceeding
-30 seconds returns `unavailable` with `clamav scan timed out`; failure to launch
+50 seconds returns `unavailable` with `clamav scan timed out`; failure to launch
 the scanner returns `clamav scanner could not start`; an unsuccessful scanner
 exit returns `clamav scan failed`. Version-check timeout/failure and stale
 signatures have separate reasons. A timeout does not establish that clamd is
