@@ -36,6 +36,9 @@ allowed_types = {
 
 MAX_FILE_SIZE = 1024 * 1024 * 200  # 200 MB
 MAX_SIGNATURE_AGE = 60 * 60 * 24 * 2  # 2 days
+# The slowest clean production scans take close to 30 seconds. Perma waits
+# 60 seconds for a response (its SCAN_TIMEOUT), so stay well under that.
+SCAN_TIMEOUT = 50  # seconds
 
 
 class ScanVerdict(str, Enum):
@@ -97,7 +100,7 @@ def scan_file(path: str):
             ["clamdscan", "--fdpass", "--no-summary", path],
             capture_output=True,
             text=True,
-            timeout=30,
+            timeout=SCAN_TIMEOUT,
         )
     except subprocess.TimeoutExpired:
         logger.error("clamdscan timed out scanning %s", path)
