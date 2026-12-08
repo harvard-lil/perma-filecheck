@@ -33,9 +33,9 @@ ENV PYTHONUNBUFFERED=1 \
 # Install ClamAV and configure it
 RUN apk add --no-cache \
         bash \
-        clamav \
-        clamav-daemon \
-        freshclam \
+        'clamav>=1.4.7' \
+        'clamav-daemon>=1.4.7' \
+        'freshclam>=1.4.7' \
         ca-certificates \
         'libuuid>=2.42.3-r1' \
         su-exec \
