@@ -9,7 +9,7 @@ dependencies = [
     "filetype==1.2.0",
     "lil-request-logging",
     "python-dateutil==2.9.0.post0",
-    "python-multipart==0.0.30",
+    "python-multipart==0.0.31",
     "uvicorn==0.46.0",
 ]
 
